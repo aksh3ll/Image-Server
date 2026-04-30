@@ -7,7 +7,7 @@ WORKDIR /app
 # Copy scripts/ first so postinstall (placeholder generation) can run
 COPY scripts/ ./scripts/
 COPY package*.json ./
-RUN npm ci
+RUN if [ -f package-lock.json ] || [ -f npm-shrinkwrap.json ]; then npm ci; else npm install; fi
 
 COPY tsconfig.json ./
 COPY src/ ./src/
@@ -63,6 +63,10 @@ COPY --from=imagemagick-extract /usr/bin/identify /usr/bin/identify
 
 # ImageMagick configuration (policy, delegates, …)
 COPY --from=imagemagick-extract /etc/ImageMagick-6 /etc/ImageMagick-6
+
+# ImageMagick runtime modules/config trees (coders, delegates, etc.)
+COPY --from=imagemagick-extract /usr/lib/x86_64-linux-gnu/ImageMagick-6.9.11 /usr/lib/x86_64-linux-gnu/ImageMagick-6.9.11
+COPY --from=imagemagick-extract /usr/share/ImageMagick-6 /usr/share/ImageMagick-6
 
 # All collected shared library dependencies
 COPY --from=imagemagick-extract /deps/ /
