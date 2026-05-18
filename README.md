@@ -15,9 +15,9 @@ I was tasked with porting this tiny web service from LMN (Linux / MySQL / Node) 
 
 At the time, there was a backend script to pull data from MySQL to the Azure table. For this tiny exercise, I didn't want to add a real database. I went back to the old website, which now only served as a resizing tool for other websites. That's where I got the idea for the dual system: either display already uploaded images or use a signature and a date to validate the URL parameter. This part was also inspired by the Chirpy project from boot.dev and its use of JWT tokens. I didn't keep the payload, only the signature.
 
-I started a first draft of the code, but recently I took a course on Agentic coding, right around the time GitHub announced they would drastically reduce the token limits for their basic $10 subscription. That was the final push to restart, rewrite, and put everything into the analysis and the agent.md file, then vibe-code the tests and make small adjustments.
+I started a first draft of the code, but recently I took a course on Agentic coding, right around the time GitHub announced they would drastically reduce the token limits for their basic $10 subscription. That was the final push to restart, rewrite, and put everything into the analysis and the agent.md file, burn all those final tokens, and extract all the brain juice I can while I could, for finally vibe-code some tests and small adjustments.
 
-It's a mix of my different past experiences and very recent ones from boot.dev.
+It's a mix of my different experiences some very old, and some very recent ones from boot.dev.
 
 
 ## Features
